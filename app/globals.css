@@ -1,0 +1,305 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Yumzo brand tokens: Direction C2 · Desi Diner, Sharpened
+   ------------------------------------------------------------------ */
+@theme {
+  --color-cobalt: #1f3fd1; /* hero backgrounds */
+  --color-butter: #ffe07a; /* logo, light grounds */
+  --color-tangerine: #ff8a3d; /* accent, highlights */
+  --color-navy: #0e1a4f; /* all borders, text on light */
+  --color-cream: #fff4e0; /* page background */
+
+  --radius-brand: 10px;
+
+  --shadow-block-sm: 4px 4px 0 0 #0e1a4f;
+  --shadow-block: 6px 6px 0 0 #0e1a4f;
+  --shadow-block-lg: 9px 9px 0 0 #0e1a4f;
+}
+
+@theme inline {
+  --font-display: var(--font-shrikhand), Georgia, serif;
+  --font-sans: var(--font-work-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--color-cream);
+    color: var(--color-navy);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-navy);
+    outline-offset: 3px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-butter);
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 640px) {
+    .wrap {
+      padding-inline: 2rem;
+    }
+  }
+
+  /* Work Sans 900, spaced caps: labels, buttons, tags */
+  .label-caps {
+    font-family: var(--font-sans);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+  }
+
+  /* Logo wordmark: butter fill, navy outline, solid navy block shadow */
+  .wordmark {
+    font-family: var(--font-display);
+    color: var(--color-butter);
+    line-height: 1;
+    -webkit-text-stroke: 0.045em var(--color-navy);
+    paint-order: stroke fill;
+    text-shadow:
+      0.02em 0.02em 0 var(--color-navy),
+      0.04em 0.04em 0 var(--color-navy),
+      0.06em 0.06em 0 var(--color-navy),
+      0.075em 0.075em 0 var(--color-navy);
+    padding-right: 0.1em;
+    white-space: nowrap;
+  }
+
+  /* Bordered card with solid offset shadow */
+  .yz-card {
+    border: 3px solid var(--color-navy);
+    border-radius: var(--radius-brand);
+    box-shadow: var(--shadow-block);
+    background: #fff;
+  }
+
+  .yz-lift {
+    transition:
+      transform 0.18s ease,
+      box-shadow 0.18s ease;
+  }
+  .yz-lift:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: var(--shadow-block-lg);
+  }
+
+  /* Buttons: pressing shifts the button into its shadow */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0.75rem 1.4rem;
+    border: 3px solid var(--color-navy);
+    border-radius: var(--radius-brand);
+    box-shadow: var(--shadow-block);
+    font-family: var(--font-sans);
+    font-weight: 900;
+    font-size: 0.875rem;
+    line-height: 1.2;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      transform 0.08s ease,
+      box-shadow 0.08s ease;
+  }
+  .btn:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 7px 7px 0 0 var(--color-navy);
+  }
+  .btn:active {
+    transform: translate(6px, 6px);
+    box-shadow: 0 0 0 0 var(--color-navy);
+  }
+  .btn-sm {
+    min-height: 2.75rem;
+    padding: 0.5rem 0.9rem;
+    font-size: 0.75rem;
+    box-shadow: var(--shadow-block-sm);
+  }
+  .btn-sm:hover {
+    box-shadow: 5px 5px 0 0 var(--color-navy);
+  }
+  .btn-sm:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 0 0 var(--color-navy);
+  }
+  .btn-cobalt {
+    background: var(--color-cobalt);
+    color: #fff;
+  }
+  .btn-butter {
+    background: var(--color-butter);
+    color: var(--color-navy);
+  }
+  .btn-cream {
+    background: var(--color-cream);
+    color: var(--color-navy);
+  }
+
+  /* Small bordered tags: VEG, BAKED NOT FRIED, REAL COCOA */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    border: 2px solid var(--color-navy);
+    border-radius: 6px;
+    padding: 0.2rem 0.55rem;
+    background: var(--color-butter);
+    color: var(--color-navy);
+    font-weight: 900;
+    font-size: 0.6875rem;
+    line-height: 1.3;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+  }
+  .tag-navy {
+    background: var(--color-navy);
+    color: var(--color-butter);
+  }
+
+  /* Round Butter protein badge */
+  .badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    border: 3px solid var(--color-navy);
+    background: var(--color-butter);
+    color: var(--color-navy);
+    box-shadow: var(--shadow-block-sm);
+    flex-shrink: 0;
+  }
+
+  /* Tangerine callout box */
+  .callout {
+    display: inline-block;
+    border: 3px solid var(--color-navy);
+    border-radius: var(--radius-brand);
+    background: var(--color-tangerine);
+    color: var(--color-navy);
+    font-family: var(--font-display);
+    line-height: 1.15;
+    padding: 0.6rem 1rem;
+  }
+
+  /* Butter / Cream vertical stripes behind product packs */
+  .stripes {
+    background: repeating-linear-gradient(
+      90deg,
+      var(--color-butter) 0 26px,
+      var(--color-cream) 26px 52px
+    );
+  }
+
+  /* Arch-topped pack shape */
+  .arch {
+    border-radius: 50% 50% 12px 12px / 30% 30% 12px 12px;
+  }
+
+  /* Radio "pill" buttons used in the calculator */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.9rem;
+    border: 2px solid var(--color-navy);
+    border-radius: var(--radius-brand);
+    background: #fff;
+    color: var(--color-navy);
+    font-weight: 800;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition:
+      transform 0.08s ease,
+      box-shadow 0.08s ease,
+      background-color 0.12s ease;
+  }
+  .pill:has(input:checked) {
+    background: var(--color-cobalt);
+    color: #fff;
+    box-shadow: 3px 3px 0 0 var(--color-navy);
+  }
+  .pill:has(input:focus-visible) {
+    outline: 3px solid var(--color-navy);
+    outline-offset: 3px;
+  }
+
+  /* Form fields */
+  .field {
+    width: 100%;
+    min-height: 3rem;
+    border: 2px solid var(--color-navy);
+    border-radius: var(--radius-brand);
+    background: #fff;
+    color: var(--color-navy);
+    padding: 0.65rem 0.85rem;
+    font-size: 1rem;
+  }
+  .field::placeholder {
+    color: #5a6390;
+  }
+  .field[aria-invalid="true"] {
+    border-color: #b3261e;
+    box-shadow: 0 0 0 2px #b3261e;
+  }
+}
+
+/* Motion: wobble badges on hover */
+@keyframes wobble {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+  75% {
+    transform: rotate(-3deg);
+  }
+}
+.wobble:hover {
+  animation: wobble 0.55s ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .yz-lift:hover,
+  .btn:hover {
+    transform: none;
+  }
+}
